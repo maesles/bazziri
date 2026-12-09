@@ -29,6 +29,7 @@ dnf5 -y install \
 	xdg-desktop-portal-gnome `# screen-sharing ` \
 	htop keepassxc `# nice utilities` \
 	Cider `# music/cider` \
+	mpv-libs `# libmpv for hydrus video playback` \
 	@virtualization
 
 # vesktop (special handling needed since it installs in /opt normally)
