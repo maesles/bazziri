@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout downstream repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
           token: ${{ secrets.PERSONAL_TOKEN }}
@@ -43,8 +43,9 @@ jobs:
           git push origin upstream-main --force
 
           git checkout main
-          # Condition seems inverted but if checks for 0 and git diff emits 1 when there is a diff
-          if ! git diff --quiet main..upstream-main; then
+          # Only open a PR when upstream has commits not yet merged into main.
+          # (A tree diff would always be non-empty because of downstream customizations.)
+          if [ "$(git rev-list --count main..upstream-main)" -gt 0 ]; then
             echo "Changes present..."
             echo "has_changes=true" >> $GITHUB_OUTPUT
           else
